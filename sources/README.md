@@ -23,7 +23,7 @@
 | [Hessian矩阵：拉格朗日函数二阶导或组合优化中二次目标的二阶导.md] | Hessian/二次型 | [02](../book/02-stationarity-and-optimality.md) | 推导 QP 的梯度/Hessian，讨论约束二阶条件；D 不重复整章 |
 | [11.27研究生数学补充.md] | 研究生数学：优化、QP、Markov、DP 等 | [02](../book/02-stationarity-and-optimality.md)、[07](../book/07-reinforcement-learning.md)、[附录 D](../book/appendix/D-math-notes.md) | 收入 Hessian/KKT 部分；删去 PSD⇒全局最优/唯一的过强断言；原稿其余部分不一并灌进正文 |
 | [11.27工作数学补充.md] | 工作数学：RL 回报、Bellman、优势等 | [07](../book/07-reinforcement-learning.md)、[08](../book/08-policy-gradient-ppo.md)、[附录 D](../book/appendix/D-math-notes.md) | 统一奖励时点/终止式；重写 GAE 和随机逼近；不把每条相似方程都说成同一证明 |
-| [协方差等价展开式.md] | 协方差展开、极化、内积 | [附录 D](../book/appendix/D-math-notes.md) | 作为概率先修重写，联系条件期望、$L^2$ 几何 |
+| [协方差等价展开式.md] | 协方差展开、极化、内积 | [附录 D](../book/appendix/D-math-notes.md) | 作为概率先修重写，联系条件期望、 $L^2$ 几何 |
 | [相关系数为-1协方差表达推导.md] | 完全负相关 | [附录 D](../book/appendix/D-math-notes.md) | 重写 ρ=−1 与完全负仿射关系；标出有限方差/非退化条件 |
 | [有限差分与变差.md] | 差商、二次变差、布朗路径 | [附录 D](../book/appendix/D-math-notes.md)、[03](../book/03-control-hjb.md) | 取二次变差/缩放直觉；不沿用无条件“任意路径都有稳健变差”的说法 |
 | [有限差分和卷积-定义和用途.md] | 差分、卷积、热核 | [附录 D](../book/appendix/D-math-notes.md)、[03](../book/03-control-hjb.md) | 保留生成元/热核联系；离散化稳定条件限定到显式格式例子，卷积限定适用域 |
@@ -75,7 +75,7 @@
 | 11.27研究生数学补充 L166–176：PSD 当 QP 最优的充要条件等 | [02](../book/02-stationarity-and-optimality.md)：凸 QP 的适当约束规范/强对偶给最优性；非凸问题 KKT 非全局证书；二阶条件要看切空间/约化 Hessian |
 | 12.17总结混用日历 t 的 inf/成本与剩余 τ 的 sup/收益、Nisio 半群 | [03](../book/03-control-hjb.md)：固定一种约定；日历终值 g、剩余初始值 g；非线性 HJB 一般不是线性半群，受控时变问题用双参数族；黏性解需比较原则 |
 | SDE/控制笔记中“最一般”“永远 Euler–Maruyama”；PDE 笔记把 Picard–Lindelöf 当大范围温和解条件 | [03](../book/03-control-hjb.md)、[附录 D](../book/appendix/D-math-notes.md)：标维数与正则条件；一般 SDE 的 Euler 强阶常为 1/2，非“任意系数永远可靠”；库存 ±1 跳不作纯扩散连续路径 |
-| 11.27工作数学补充的奖励时点/GAE“望远镜消掉” | [07](../book/07-reinforcement-learning.md)：统一 $R_{t+1}=r(S_t,A_t,S_{t+1})$，$\sum\delta$ 保留价值边界项；近似 critic 与精确 critic 的偏差/方差分开 |
+| 11.27工作数学补充的奖励时点/GAE“望远镜消掉” | [07](../book/07-reinforcement-learning.md)：统一 $R_{t+1}=r(S_t,A_t,S_{t+1})$， $\sum\delta$ 保留价值边界项；近似 critic 与精确 critic 的偏差/方差分开 |
 | 后训练材料：“state-only/action-dependent baseline 引入偏差”“GRPO 全对全错组会被 std 放大”“value baseline 引入偏差” | [08](../book/08-policy-gradient-ppo.md)、[09](../book/09-posttraining.md)：state-only 不改期望，动作依赖的 $A$ 本身正当；GRPO 组均值含自身也不自动无偏；σ=0 时组内归一不产生学习信号（数值实现须防 0/0），小 σ 不是整体放大 |
 | 苏格拉底式自检 Q4 把 Gibbs 形式称“DPO 闭式”，Q5 长度/std 归一化断言过强，Q8 终局式错位，Q13 把首次 clip 不生效误读为无梯度，Q15 与前文矛盾 | [08](../book/08-policy-gradient-ppo.md)、[09](../book/09-posttraining.md)：π* 是 KL 正则策略最优解；DPO 是代入 BT 的离线替代损失；组内归一/长度归一可能改变偏差与梯度权重；首次 ρ=1 不触发 clip 但梯度通常非零；全同奖励无信号 |
 | 深度生成模型：CD 说成无偏、ESM 推逐点极大、score 与任意向量场等价、去噪与 score 差一、ELBO 随步数单调、离散 score 直接套实空间 Jacobian | [06](../book/06-generative-models.md)：CD-k 有偏、ESM 给出平均方程、score 是潜势梯度、目标权重/参数化差要校正、ELBO 是界/训练目标不承诺单步单调、离散用 CTMC/概率比而非实空间漂移 |

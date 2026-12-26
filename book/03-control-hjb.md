@@ -8,25 +8,25 @@
 在 [0,T] 上，受控扩散可写成
 
 $$
-dX_s=b(s,X_s,\alpha_s)\,ds+\sigma(s,X_s,\alpha_s)\,dW_s,\qquad X_t=x.
+dX_s=b(s,X_s,\alpha_s)\thinspace{}ds+\sigma(s,X_s,\alpha_s)\thinspace{}dW_s,\qquad X_t=x.
 $$
 
-这里 $W$ 是给定概率空间上的布朗运动，$\alpha$ 是控制器按当前信息选择的过程，$b,\sigma$ 要满足使方程有合适解的假设。控制可以只依赖时间、状态，或依赖历史；说“策略是 $\alpha(s,x)$”前，应先说明可容许策略类。闭环反馈是否给出唯一强解、是否不偷看未来，都是模型的一部分。
+这里 $W$ 是给定概率空间上的布朗运动， $\alpha$ 是控制器按当前信息选择的过程， $b,\sigma$ 要满足使方程有合适解的假设。控制可以只依赖时间、状态，或依赖历史；说“策略是 $\alpha(s,x)$”前，应先说明可容许策略类。闭环反馈是否给出唯一强解、是否不偷看未来，都是模型的一部分。
 
 若要最小化成本，可写
 
 $$
-V(t,x)=\inf_{\alpha}\mathbb{E}_{t,x}\left[\int_t^T f(s,X_s,\alpha_s)\,ds+g(X_T)\right].
+V(t,x)=\inf_{\alpha}\mathbb{E}_{t,x}\left[\int_t^T f(s,X_s,\alpha_s)\thinspace{}ds+g(X_T)\right].
 $$
 
-$g$ 是终端代价，$f$ 是运行代价。目标是收益时，通常取期望终局加运行收益的上确界；$(f,g)$ 与优化方向必须一起读。有限期 $T<\infty$、无限期、折现与否，各有不同的存在性、边界与最优性条件，不能只凭一个符号断言。
+$g$ 是终端代价， $f$ 是运行代价。目标是收益时，通常取期望终局加运行收益的上确界； $(f,g)$ 与优化方向必须一起读。有限期 $T<\infty$、无限期、折现与否，各有不同的存在性、边界与最优性条件，不能只凭一个符号断言。
 
 ## 3.2 动态规划怎样变成偏微分方程？
 
 取 $h>0$，先从 $t+h$ 到 $T$ 最优，再在 $[t,t+h]$ 上选控制。在足够正则等条件下，动态规划原则为
 
 $$
-V(t,x)=\inf_a\left\lbrace\int_t^{t+h} \mathbb{E}_{t,x}[f(s,X_s,a_s)]\,ds
+V(t,x)=\inf_a\left\lbrace\int_t^{t+h} \mathbb{E}_{t,x}[f(s,X_s,a_s)]\thinspace{}ds
 +\mathbb{E}_{t,x}[V(t+h,X_{t+h})]\right\rbrace.
 $$
 
@@ -35,7 +35,7 @@ $$
 $$
 (\mathcal L^a\varphi)(t,x)
 =b(t,x,a)\cdot\nabla_x\varphi
-+\tfrac12\operatorname{tr}\!\bigl(\sigma\sigma^\top(t,x,a)\nabla_x^2\varphi\bigr).
++\tfrac12\mathop{\mathrm{tr}}\negthinspace{}\bigl(\sigma\sigma^\top(t,x,a)\nabla_x^2\varphi\bigr).
 $$
 
 除以 $h$ 再令 $h\downarrow0$，得到带终端条件的 HJB 方程
@@ -47,7 +47,7 @@ $$
 
 若求上确界，则把 $\inf$ 改为 $\sup$。这是“后向”方程：终值已知，往较早时刻求。这里最优化出现在方程的每一项里，不是在解出 $V$ 之后再补一个解释。
 
-有一个必须纠正的记法：原学习笔记曾同时使用“日历时间、下确界、运行成本”和“剩余时间、上确界、半群”。符号可以换，但时间变量、优化方向、终端函数必须一起换。令剩余时间 $\tau=T-t$，$U(\tau,x)=V(T-\tau,x)$，则 $U_\tau=-\partial_tV$，$U(0,x)=g(x)$。对成本型问题得到
+有一个必须纠正的记法：原学习笔记曾同时使用“日历时间、下确界、运行成本”和“剩余时间、上确界、半群”。符号可以换，但时间变量、优化方向、终端函数必须一起换。令剩余时间 $\tau=T-t$， $U(\tau,x)=V(T-\tau,x)$，则 $U_\tau=-\partial_tV$， $U(0,x)=g(x)$。对成本型问题得到
 
 $$
 \partial_\tau U=\inf_a\left\lbrace\mathcal L^aU+f(T-\tau,x,a)\right\rbrace,
@@ -58,16 +58,16 @@ $$
 
 ## 3.3 生成元、哈密顿量与半群不是同一层对象
 
-对固定的控制 $a$，$\mathcal L^a$ 是线性的：它作用在一个测试函数上，输出另一个函数。Hamiltonian 则是在每个 $(t,x,p,M)$ 上对动作做优化：
+对固定的控制 $a$， $\mathcal L^a$ 是线性的：它作用在一个测试函数上，输出另一个函数。Hamiltonian 则是在每个 $(t,x,p,M)$ 上对动作做优化：
 
 $$
 H^+(t,x,p,M)=\sup_a\left\lbrace b(t,x,a)\cdot p
-+\tfrac12\operatorname{tr}\!\bigl(\sigma\sigma^\top(t,x,a)M\bigr)+f(t,x,a)\right\rbrace.
++\tfrac12\mathop{\mathrm{tr}}\negthinspace{}\bigl(\sigma\sigma^\top(t,x,a)M\bigr)+f(t,x,a)\right\rbrace.
 $$
 
-于是收益型 HJB 可写作 $\partial_tV+H^+(t,x,\nabla V,\nabla^2V)=0$。$p,M$ 只是形式自变量，不是对真实过程取值的陈述。固定 $(t,x)$ 时，$H^+$ 是一族关于 $(p,M)$ 的仿射函数的上确界，因而是凸函数；下确界版本对 $(p,M)$ 凹。这只说明外层的变分结构，不说明 $V$ 关于 $x$ 整体凸或凹，更不表示优化后的 $H$ 一定可微。退化的二阶项、非光滑的最优反馈与只可测的系数，都使得“写出 $\nabla V$ 再令它等于零”只是一条启发性路线。
+于是收益型 HJB 可写作 $\partial_tV+H^+(t,x,\nabla V,\nabla^2V)=0$。 $p,M$ 只是形式自变量，不是对真实过程取值的陈述。固定 $(t,x)$ 时， $H^+$ 是一族关于 $(p,M)$ 的仿射函数的上确界，因而是凸函数；下确界版本对 $(p,M)$ 凹。这只说明外层的变分结构，不说明 $V$ 关于 $x$ 整体凸或凹，更不表示优化后的 $H$ 一定可微。退化的二阶项、非光滑的最优反馈与只可测的系数，都使得“写出 $\nabla V$ 再令它等于零”只是一条启发性路线。
 
-若没有控制、运行项为零，HJB 才退化成线性方程 $\partial_tV+\mathcal L V=0$。时齐时其解由 Markov 半群生成：$S_t\varphi(x)=\mathbb E_x[\varphi(X_t)]$，$S_{t+s}=S_tS_{s}$。有控制时，一般得到的是非线性的动态规划演化；它即使能定义，也不是原来的线性半群。若系数显含时间，无控制理论通常也只有双参数的流 $S_{t,s}\varphi(x)=\mathbb E_{s,x}[\varphi(X_t)]$（$t\ge s$），满足复合关系 $S_{t,u}S_{u,s}=S_{t,s}$，而不是仅凭时变系数就拥有单参数半群。不要把“时间无关的 HJB 可写成 $U_\tau=H(U)$”与“存在一个线性 Markov 半群”画等号。
+若没有控制、运行项为零，HJB 才退化成线性方程 $\partial_tV+\mathcal L V=0$。时齐时其解由 Markov 半群生成： $S_t\varphi(x)=\mathbb E_x[\varphi(X_t)]$， $S_{t+s}=S_tS_{s}$。有控制时，一般得到的是非线性的动态规划演化；它即使能定义，也不是原来的线性半群。若系数显含时间，无控制理论通常也只有双参数的流 $S_{t,s}\varphi(x)=\mathbb E_{s,x}[\varphi(X_t)]$（ $t\ge s$），满足复合关系 $S_{t,u}S_{u,s}=S_{t,s}$，而不是仅凭时变系数就拥有单参数半群。不要把“时间无关的 HJB 可写成 $U_\tau=H(U)$”与“存在一个线性 Markov 半群”画等号。
 
 ## 3.4 有限期、无限期与不动点
 
@@ -77,7 +77,7 @@ $$
 (TV)(s)=\max_a\left\lbrace r(s,a)+\gamma\sum_{s'}P(s'|s,a)V(s')\right\rbrace.
 $$
 
-当 $r$ 有界、$0\le\gamma<1$ 时，$T$ 是压缩映射，$V_*=TV_*$ 是 Bellman 最优性方程的不动点；从任意有界函数出发的值迭代收敛到它。这里“不动点”指这个具体方程的解，而不是所有金融与 AI 方程的共同本体。若从 $V_0=0$ 做有限次迭代，得到的是有限期、末日残值设为零的最优值，不是已经收敛的无限期值；$T^h0$ 中的 $h$ 表示还剩多少个决策期，不是混合速度，也不是 PDE 中的物理时间。
+当 $r$ 有界、 $0\le\gamma<1$ 时， $T$ 是压缩映射， $V_\ast=TV_\ast$ 是 Bellman 最优性方程的不动点；从任意有界函数出发的值迭代收敛到它。这里“不动点”指这个具体方程的解，而不是所有金融与 AI 方程的共同本体。若从 $V_0=0$ 做有限次迭代，得到的是有限期、末日残值设为零的最优值，不是已经收敛的无限期值； $T^h0$ 中的 $h$ 表示还剩多少个决策期，不是混合速度，也不是 PDE 中的物理时间。
 
 连续型有限期 HJB 是先给定 $V(T,\cdot)=g$，向 $t<T$ 作非线性后向演化。它没有把同一初值反复代入 $T$ 的不动点表述。取无限期、平稳、折现成本后，才可能在平稳情形寻找满足一个椭圆型方程的值函数；即使如此，还需验证它是正确解，而非只有形式上的驻点。因此不能把
 
@@ -92,13 +92,13 @@ $$
 若值函数足够光滑、每点最大值存在且可选出一个可测的反馈，可尝试取
 
 $$
-a^*(t,x)\in\arg\min_a\left\lbrace\mathcal L^aV(t,x)+f(t,x,a)\right\rbrace.
+a^\ast(t,x)\in\arg\min_a\left\lbrace\mathcal L^aV(t,x)+f(t,x,a)\right\rbrace.
 $$
 
-这是 HJB 给出的候选反馈，不是“因为写了 $\arg\min$，所以一定最优”。设 $X^*$ 是按该反馈得到的受控过程，在合适可积性与局部正则条件下对 $V(s,X_s^*)$ 用 Itô 公式，再取条件期望，可得
+这是 HJB 给出的候选反馈，不是“因为写了 $\arg\min$，所以一定最优”。设 $X^\ast$ 是按该反馈得到的受控过程，在合适可积性与局部正则条件下对 $V(s,X_s^\ast)$ 用 Itô 公式，再取条件期望，可得
 
 $$
-\mathbb E_{t,x}\!\left[\int_t^T f(s,X_s^*,a_s^*)\,ds+g(X_T^*)\right]
+\mathbb E_{t,x}\negthinspace{}\left[\int_t^T f(s,X_s^\ast,a_s^\ast)\thinspace{}ds+g(X_T^\ast)\right]
 =V(t,x)
 $$
 
@@ -114,7 +114,7 @@ $$
 
 ## 自检
 
-1. 若 $V$ 满足成本型 $\partial_tV+\inf_a\lbrace\mathcal L^aV+f\rbrace=0$、$V(T)=g$，写出 $U(\tau,x)=V(T-\tau,x)$ 的方程。先说明哪一项变成正号。
+1. 若 $V$ 满足成本型 $\partial_tV+\inf_a\lbrace\mathcal L^aV+f\rbrace=0$、 $V(T)=g$，写出 $U(\tau,x)=V(T-\tau,x)$ 的方程。先说明哪一项变成正号。
 2. 一个二状态折现 MDP 的 Bellman 算子是压缩映射。为什么不能据此说任意有限期 HJB 的解都是它的唯一不动点？
 3. “HJB 对 $(p,M)$ 凸/凹”是否能推出值函数关于状态凸/凹？给出一个理由说明为何不能。
 4. 一个模型的扩散系数为正常数且状态完全可观测，是否足以让普通二阶 HJB 给出最优策略？列出你还要检查的两件事。
