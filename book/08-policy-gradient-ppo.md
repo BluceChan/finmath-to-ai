@@ -104,8 +104,8 @@ $$
 $$
 \max_\theta\ \mathbb E_{x\sim D,\ y\sim\pi_\theta(\cdot\mid x)}
 \left[r(x,y)-\beta\sum_{t=1}^{|y|}
-\log\frac{\pi_\theta(y_t\mid x,y_{<t})}
-{\pi_{\mathrm{ref}}(y_t\mid x,y_{<t})}\right].
+\log\frac{\pi_\theta(y_t\mid x,y_{\lt t})}
+{\pi_{\mathrm{ref}}(y_t\mid x,y_{\lt t})}\right].
 $$
 
 KL 沿 token 求和来自条件 KL 链式分解，不是“每个 token 都给它加一个偏好模型分数”； $r$ 是终局结果时只计一次，若把同一 KL 又预先放进每次奖励再在目标里减一次则双计。优化器若从数据分布 $\pi_{\mathrm{old}}$ 取样本并复用，外层采样分布必须与优化时的 $\pi_\theta$ 区分；理论上的 RLHF 目标对 $x\sim D$ 取期望。KL 惩罚既可直接写入可微目标，也可在 rollout 时作为逐步信号交给策略梯度；后一种做法在计算奖励时固定所采样本的 log-prob 数值，梯度来自 score 项。两种梯度账不能混成同一个停止梯度公式，更不能把显示目标中的 $\pi_\theta$ 一律截断而仍声称在优化它。熵奖励可维持随机性，不是无条件防熵坍缩保证；value/critic loss、clip fraction、KL、长度与 reward hacking 指标应一起看，不能把“奖励高”当成有用性或推理能力。

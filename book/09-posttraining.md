@@ -14,10 +14,10 @@
 
 $$
 \pi_\theta(y\mid x)=\prod_{t=1}^T
-\pi_\theta(y_t\mid x,y_{<t}).
+\pi_\theta(y_t\mid x,y_{\lt t}).
 $$
 
-SFT 最小化 $\mathbb E[-\sum_t\log\pi_\theta(y_t\mid x,y_{<t})]$，等价于在示范分布上最小化前向交叉熵。它教的是条件模仿，不直接最大化任务成功概率；一个似然很高的回答仍可能事实错误。示范覆盖、去重、标签质量与在哪些 token 上计损失（是否只对回答部分计）都影响结果。SFT 可以塑造格式和习惯，却不能保证 RL 有奖励可利用，也不能保证学会示范里没有覆盖的能力。
+SFT 最小化 $\mathbb E[-\sum_t\log\pi_\theta(y_t\mid x,y_{\lt t})]$，等价于在示范分布上最小化前向交叉熵。它教的是条件模仿，不直接最大化任务成功概率；一个似然很高的回答仍可能事实错误。示范覆盖、去重、标签质量与在哪些 token 上计损失（是否只对回答部分计）都影响结果。SFT 可以塑造格式和习惯，却不能保证 RL 有奖励可利用，也不能保证学会示范里没有覆盖的能力。
 
 ## 9.3 RLHF：奖励模型与 KL 正则
 
@@ -50,14 +50,14 @@ $$
 
 这里期望在 $x\sim D$ 外、 $y\sim\pi_\theta$ 内；KL 依赖 prompt $x$，不能随手漏掉外层期望。也可以写成最小化期望负奖励加 KL，或约束 $\mathbb E_x\mathrm{KL}\le\epsilon$ 后用拉格朗日乘子得到正正则；此时乘子是否可解释为预算的边际价格，要看约束的凹凸性、强对偶与所用对偶形式，不能只见到 $\beta$ 就称“影子价格”。
 
-因为 $\log\pi_\theta(y_{\le T}\mid x)=\sum_t\log\pi_\theta(y_t\mid x,y_{<t})$，对自回归分布有链式 KL 分解：
+因为 $\log\pi_\theta(y_{\le T}\mid x)=\sum_t\log\pi_\theta(y_t\mid x,y_{\lt t})$，对自回归分布有链式 KL 分解：
 
 $$
 \mathrm{KL}(\pi_\theta\Vert\pi_{\mathrm{ref}})
 =\mathbb E_{y\sim\pi_\theta}\negthinspace{}\left[
 \sum_{t=1}^T
-\log\frac{\pi_\theta(y_t\mid x,y_{<t})}
-{\pi_{\mathrm{ref}}(y_t\mid x,y_{<t})}
+\log\frac{\pi_\theta(y_t\mid x,y_{\lt t})}
+{\pi_{\mathrm{ref}}(y_t\mid x,y_{\lt t})}
 \right].
 $$
 
@@ -152,7 +152,7 @@ $$
 
 原始 GRPO 的组内优势是这一 z-score；实际库可能采用无偏样本标准差、给分母加微小常数或按组奖励而非序列奖励计算。它们会改变尺度与数值边缘行为，但“全同奖励不提供相对信号”的结论只依赖于分子为零，并不会因换算成无偏标准差而变成放大。这里的优势对同一回答的各 token **相同**，没有独立的 learned critic，也没有在 token 上做 GAE。
 
-对二值奖励，设 $p$ 是组内正确比例。由上式，正确样本的标准化优势为 $+\sqrt{(1-p)/p}$，错误样本为 $-\sqrt{p/(1-p)}$， $0<p<1$。例如 8 个样本中 7 对 1 错时，正确项约 $+0.378$，错误项约 $-2.646$；4 对 4 错时为 $\pm1$。少数派项的优势绝对值更大，是零均值重新定标的结果，不是奖励总和被放大。若全对或全错，组内奖励完全相同、 $s_r=0$，按上式优势为零；不先处理分母时 $0/0$ 根本没有定义。接近全同但有离群项时，小标准差让离群项得到更大的标准化幅度；同时所有项都除以同一尺度。若标准差是数值误差而非稳定信号，更新可能不稳，这属于估计方差与数值实现的问题，不是“全对或全错被放大”的定理。
+对二值奖励，设 $p$ 是组内正确比例。由上式，正确样本的标准化优势为 $+\sqrt{(1-p)/p}$，错误样本为 $-\sqrt{p/(1-p)}$， $0\lt p<1$。例如 8 个样本中 7 对 1 错时，正确项约 $+0.378$，错误项约 $-2.646$；4 对 4 错时为 $\pm1$。少数派项的优势绝对值更大，是零均值重新定标的结果，不是奖励总和被放大。若全对或全错，组内奖励完全相同、 $s_r=0$，按上式优势为零；不先处理分母时 $0/0$ 根本没有定义。接近全同但有离群项时，小标准差让离群项得到更大的标准化幅度；同时所有项都除以同一尺度。若标准差是数值误差而非稳定信号，更新可能不稳，这属于估计方差与数值实现的问题，不是“全对或全错被放大”的定理。
 
 GRPO 目标可写为最大化
 
@@ -168,7 +168,7 @@ J_{\mathrm{GRPO}}(\theta)
 \end{aligned}
 $$
 
-其中 $\rho_{i,t}(\theta)=\frac{\pi_\theta(o_{i,t}\mid q,o_{i,<t})}{\pi_{\mathrm{old}}(o_{i,t}\mid q,o_{i,<t})}$， $D_{i,t}$ 是在同一前缀处对冻结的 $\pi_{\mathrm{ref}}$ 计算的 KL 项或逐 token 估计。原始形式保留 PPO 式的概率比、clip 与 KL 惩罚；去掉的是独立 value network 及 GAE，不是“去掉全部方差控制”或“去掉全部稳定性机制”。 $D_{i,t}$ 若采用 k3 型估计，它是非负的估计器而非每个前缀的真实 KL 数值；权重、符号与常数要按实现核对。DAPO、Dr.GRPO 等会改 token 级优势、归一或损失聚合，不能把这些变体的公式倒灌给原始形式。
+其中 $\rho_{i,t}(\theta)=\frac{\pi_\theta(o_{i,t}\mid q,o_{i,\lt t})}{\pi_{\mathrm{old}}(o_{i,t}\mid q,o_{i,\lt t})}$， $D_{i,t}$ 是在同一前缀处对冻结的 $\pi_{\mathrm{ref}}$ 计算的 KL 项或逐 token 估计。原始形式保留 PPO 式的概率比、clip 与 KL 惩罚；去掉的是独立 value network 及 GAE，不是“去掉全部方差控制”或“去掉全部稳定性机制”。 $D_{i,t}$ 若采用 k3 型估计，它是非负的估计器而非每个前缀的真实 KL 数值；权重、符号与常数要按实现核对。DAPO、Dr.GRPO 等会改 token 级优势、归一或损失聚合，不能把这些变体的公式倒灌给原始形式。
 
 长度归一需要单独审计。若固定已采样的回答、忽略 clip 与 KL，则 $\theta=\theta_{\mathrm{old}}$ 处每个 token 在梯度里的样本系数含 $\hat A_i/(G|o_i|)$：同一回答内按长度取平均，组内每个回答权重相同。与逐 token 求和相比，这种平均改变了不同长度回答的权重。负优势时，长回答的每个 token 承受的压低梯度较温和；但正优势时同样被除以长度，不能笼统推出“GRPO 奖励长回答”。净长度效应还取决于各前缀的对数似然梯度大小、KL 与 clip。Dr.GRPO 等对其偏差的分析与修正有特定目标口径，是变体动机，不是原始目标内必现的代数定理。
 
@@ -182,8 +182,8 @@ $$
 
 $$
 \mathbb E_{y\sim\pi_\theta}\negthinspace{}\left[\sum_t
-\mathrm{KL}\negthinspace{}\bigl(\pi_\theta(\cdot\mid x,y_{<t})
-\Vert\pi_{\mathrm{teacher}}(\cdot\mid x,y_{<t})\bigr)\right]
+\mathrm{KL}\negthinspace{}\bigl(\pi_\theta(\cdot\mid x,y_{\lt t})
+\Vert\pi_{\mathrm{teacher}}(\cdot\mid x,y_{\lt t})\bigr)\right]
 $$
 
 会鼓励学生集中到教师的高概率模式，但可能牺牲对教师其他模式的覆盖。若用教师轨迹并最小化 $\mathrm{KL}(\pi_{\mathrm{teacher}}\Vert\pi_\theta)$，则更偏向覆盖。两者的 mode-seeking/coverage 倾向还受温度、样本覆盖与优化影响，不能把“反向 KL 一定更好”当结论。材料中转述的 MOPD 采用多领域专家、学生自身轨迹、逐 token 对齐对应教师并可与 RLVR 叠加，这类方案属于需回原报告核对的前沿假说；在未得到独立复现前，应写成“据报道/该方案设计”，不能称业界共识。逐 token 教师的选取若依赖 prompt 或阶段，需要明确路由规则；否则同一个 token 的教师不一致，目标本身就不清楚。
