@@ -1,0 +1,11 @@
+# Licensing notice
+
+Copyright (c) 2026 FINMATH-TO-AI contributors
+
+This repository is licensed by content type:
+
+- **Book text, translations and original diagrams** (`book/`, `docs/`, `sources/`, `README.md`, `CONTRIBUTING.md`): **CC BY-SA 4.0**. See [licenses/CC-BY-SA-4.0.md](licenses/CC-BY-SA-4.0.md) and the official legal code linked there.
+- **Software** (`labs/`, `tests/`, `scripts/`, `.github/`): **MIT**. See [licenses/MIT.txt](licenses/MIT.txt).
+- **Third-party material** is not relicensed. Names, quoted claims and linked references remain with their respective rights holders.
+
+If a file contains its own explicit license notice, that notice controls for that file.

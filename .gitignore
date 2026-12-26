@@ -1,0 +1,36 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build and local outputs
+build/
+dist/
+htmlcov/
+.coverage
+output/
+*.log
+
+# Notebook checkpoints and local data
+.ipynb_checkpoints/
+*.sqlite
+*.db
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Local-only notes (never publish credentials or unpublished drafts)
+notes-local/
+.workbuddy/
+.env
+.env.*
