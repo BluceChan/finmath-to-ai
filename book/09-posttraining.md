@@ -44,7 +44,7 @@ $$
 J(\theta)
 =\mathbb E_{x\sim D}\Bigl[
 \mathbb E_{y\sim\pi_\theta(\cdot\mid x)} r(x,y)
--\beta\,\mathrm{KL}\!\left(\pi_\theta(\cdot\mid x)\middle\|\pi_{\mathrm{ref}}(\cdot\mid x)\right)
+-\beta\,\mathrm{KL}\!\left(\pi_\theta(\cdot\mid x)\middle\Vert\pi_{\mathrm{ref}}(\cdot\mid x)\right)
 \Bigr].
 $$
 

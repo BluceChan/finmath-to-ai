@@ -26,8 +26,8 @@ $g$ 是终端代价，$f$ 是运行代价。目标是收益时，通常取期望
 取 $h>0$，先从 $t+h$ 到 $T$ 最优，再在 $[t,t+h]$ 上选控制。在足够正则等条件下，动态规划原则为
 
 $$
-V(t,x)=\inf_a\left\{\int_t^{t+h} \mathbb{E}_{t,x}[f(s,X_s,a_s)]\,ds
-+\mathbb{E}_{t,x}[V(t+h,X_{t+h})]\right\}.
+V(t,x)=\inf_a\left\lbrace\int_t^{t+h} \mathbb{E}_{t,x}[f(s,X_s,a_s)]\,ds
++\mathbb{E}_{t,x}[V(t+h,X_{t+h})]\right\rbrace.
 $$
 
 对光滑 $V$ 用 Itô 公式，并把损失控制后的无穷小生成元记为
@@ -41,7 +41,7 @@ $$
 除以 $h$ 再令 $h\downarrow0$，得到带终端条件的 HJB 方程
 
 $$
-\partial_tV+\inf_a\left\{\mathcal L^aV+f(t,x,a)\right\}=0,
+\partial_tV+\inf_a\left\lbrace\mathcal L^aV+f(t,x,a)\right\rbrace=0,
 \qquad V(T,x)=g(x).
 $$
 
@@ -50,7 +50,7 @@ $$
 有一个必须纠正的记法：原学习笔记曾同时使用“日历时间、下确界、运行成本”和“剩余时间、上确界、半群”。符号可以换，但时间变量、优化方向、终端函数必须一起换。令剩余时间 $\tau=T-t$，$U(\tau,x)=V(T-\tau,x)$，则 $U_\tau=-\partial_tV$，$U(0,x)=g(x)$。对成本型问题得到
 
 $$
-\partial_\tau U=\inf_a\left\{\mathcal L^aU+f(T-\tau,x,a)\right\},
+\partial_\tau U=\inf_a\left\lbrace\mathcal L^aU+f(T-\tau,x,a)\right\rbrace,
 \qquad U(0,\cdot)=g.
 $$
 
@@ -61,8 +61,8 @@ $$
 对固定的控制 $a$，$\mathcal L^a$ 是线性的：它作用在一个测试函数上，输出另一个函数。Hamiltonian 则是在每个 $(t,x,p,M)$ 上对动作做优化：
 
 $$
-H^+(t,x,p,M)=\sup_a\left\{b(t,x,a)\cdot p
-+\tfrac12\operatorname{tr}\!\bigl(\sigma\sigma^\top(t,x,a)M\bigr)+f(t,x,a)\right\}.
+H^+(t,x,p,M)=\sup_a\left\lbrace b(t,x,a)\cdot p
++\tfrac12\operatorname{tr}\!\bigl(\sigma\sigma^\top(t,x,a)M\bigr)+f(t,x,a)\right\rbrace.
 $$
 
 于是收益型 HJB 可写作 $\partial_tV+H^+(t,x,\nabla V,\nabla^2V)=0$。$p,M$ 只是形式自变量，不是对真实过程取值的陈述。固定 $(t,x)$ 时，$H^+$ 是一族关于 $(p,M)$ 的仿射函数的上确界，因而是凸函数；下确界版本对 $(p,M)$ 凹。这只说明外层的变分结构，不说明 $V$ 关于 $x$ 整体凸或凹，更不表示优化后的 $H$ 一定可微。退化的二阶项、非光滑的最优反馈与只可测的系数，都使得“写出 $\nabla V$ 再令它等于零”只是一条启发性路线。
@@ -74,7 +74,7 @@ $$
 离散时间折现 MDP 的值迭代是
 
 $$
-(TV)(s)=\max_a\left\{r(s,a)+\gamma\sum_{s'}P(s'|s,a)V(s')\right\}.
+(TV)(s)=\max_a\left\lbrace r(s,a)+\gamma\sum_{s'}P(s'|s,a)V(s')\right\rbrace.
 $$
 
 当 $r$ 有界、$0\le\gamma<1$ 时，$T$ 是压缩映射，$V_*=TV_*$ 是 Bellman 最优性方程的不动点；从任意有界函数出发的值迭代收敛到它。这里“不动点”指这个具体方程的解，而不是所有金融与 AI 方程的共同本体。若从 $V_0=0$ 做有限次迭代，得到的是有限期、末日残值设为零的最优值，不是已经收敛的无限期值；$T^h0$ 中的 $h$ 表示还剩多少个决策期，不是混合速度，也不是 PDE 中的物理时间。
@@ -92,7 +92,7 @@ $$
 若值函数足够光滑、每点最大值存在且可选出一个可测的反馈，可尝试取
 
 $$
-a^*(t,x)\in\arg\min_a\left\{\mathcal L^aV(t,x)+f(t,x,a)\right\}.
+a^*(t,x)\in\arg\min_a\left\lbrace\mathcal L^aV(t,x)+f(t,x,a)\right\rbrace.
 $$
 
 这是 HJB 给出的候选反馈，不是“因为写了 $\arg\min$，所以一定最优”。设 $X^*$ 是按该反馈得到的受控过程，在合适可积性与局部正则条件下对 $V(s,X_s^*)$ 用 Itô 公式，再取条件期望，可得
@@ -114,7 +114,7 @@ $$
 
 ## 自检
 
-1. 若 $V$ 满足成本型 $\partial_tV+\inf_a\{\mathcal L^aV+f\}=0$、$V(T)=g$，写出 $U(\tau,x)=V(T-\tau,x)$ 的方程。先说明哪一项变成正号。
+1. 若 $V$ 满足成本型 $\partial_tV+\inf_a\lbrace\mathcal L^aV+f\rbrace=0$、$V(T)=g$，写出 $U(\tau,x)=V(T-\tau,x)$ 的方程。先说明哪一项变成正号。
 2. 一个二状态折现 MDP 的 Bellman 算子是压缩映射。为什么不能据此说任意有限期 HJB 的解都是它的唯一不动点？
 3. “HJB 对 $(p,M)$ 凸/凹”是否能推出值函数关于状态凸/凹？给出一个理由说明为何不能。
 4. 一个模型的扩散系数为正常数且状态完全可观测，是否足以让普通二阶 HJB 给出最优策略？列出你还要检查的两件事。
